@@ -9,8 +9,9 @@ dotenv.config();
 const app = express();
 const port = process.env.PORT || 5000;
 const jwtSecret = process.env.JWT_SECRET || "ideavault-development-secret";
+const allowedOrigin = process.env.CLIENT_ORIGIN || "*";
 
-app.use(cors());
+app.use(cors({ origin: allowedOrigin }));
 app.use(express.json({ limit: "10mb" }));
 
 function verifyToken(req, res, next) {
