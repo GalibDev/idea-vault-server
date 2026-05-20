@@ -192,6 +192,13 @@ app.delete("/comments/:id", verifyToken, async (req, res) => {
   res.json({ message: "Comment deleted successfully.", deletedCount: result.deletedCount });
 });
 
+app.use((req, res) => {
+  res.status(404).json({
+    message: "API route not found.",
+    path: req.originalUrl,
+  });
+});
+
 app.listen(port, () => {
   console.log(`IdeaVault API running on port ${port}`);
 });
