@@ -198,7 +198,13 @@ app.delete("/comments/:id", verifyToken, async (req, res) => {
     return res.status(400).json({ message: "Invalid comment id." });
   }
 
+  const comment = await db.collection("comments").findOne({ _id: objectId, userEmail: req.user.email });
+  if (!comment) {
+    return res.status(404).json({ message: "Comment not found." });
+  }
+
   const result = await db.collection("comments").deleteOne({ _id: objectId, userEmail: req.user.email });
+  await db.collection("ideas").updateOne({ _id: toObjectId(comment.ideaId) }, { $inc: { comments: -1 } });
   res.json({ message: "Comment deleted successfully.", deletedCount: result.deletedCount });
 });
 
