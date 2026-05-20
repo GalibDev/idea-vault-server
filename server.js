@@ -101,6 +101,16 @@ app.get("/my-ideas", verifyToken, async (req, res) => {
 
 app.post("/ideas", verifyToken, async (req, res) => {
   const db = await connectDB();
+  const requiredFields = ["title", "summary", "category", "targetAudience", "problem", "solution"];
+  const missingFields = requiredFields.filter((field) => !req.body[field]);
+
+  if (missingFields.length) {
+    return res.status(400).json({
+      message: "Missing required idea fields.",
+      missingFields,
+    });
+  }
+
   const idea = {
     ...req.body,
     authorEmail: req.user.email,
