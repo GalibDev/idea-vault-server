@@ -34,6 +34,16 @@ app.get("/", async (req, res) => {
   res.json({ message: "IdeaVault API is running with MongoDB." });
 });
 
+app.get("/health", async (req, res) => {
+  await connectDB();
+  res.json({
+    status: "ok",
+    service: "ideavault-server",
+    database: "connected",
+    timestamp: new Date().toISOString(),
+  });
+});
+
 app.post("/jwt", (req, res) => {
   const { email, name } = req.body;
   if (!email) {
