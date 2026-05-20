@@ -1,6 +1,6 @@
 # IdeaVault Server
 
-Express API scaffold for the IdeaVault startup idea sharing platform.
+Express and MongoDB API for the IdeaVault startup idea sharing platform.
 
 ## Features
 
@@ -8,7 +8,8 @@ Express API scaffold for the IdeaVault startup idea sharing platform.
 - Protected idea create, update, and delete endpoints.
 - Protected comment create, update, and delete endpoints.
 - Search ideas by title and filter by category.
-- Ready for MongoDB persistence when database credentials are added.
+- MongoDB Atlas persistence for ideas and comments.
+- Owner-only updates and deletes for protected resources.
 
 ## Run Locally
 
@@ -18,3 +19,12 @@ npm run dev
 ```
 
 Default URL: `http://localhost:5000`
+
+## Environment Variables
+
+Copy `.env.example` to `.env` and set:
+
+- `PORT`
+- `JWT_SECRET`
+- `MONGODB_URI`
+- `DB_NAME`
