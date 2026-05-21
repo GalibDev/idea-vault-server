@@ -163,12 +163,16 @@ app.post("/comments/:ideaId", verifyToken, async (req, res) => {
     return res.status(400).json({ message: "Comment text is required." });
   }
 
+  const createdAt = new Date();
   const comment = {
     ideaId: req.params.ideaId,
     userEmail: req.user.email,
+    ownerEmail: req.user.email,
     userName: req.user.name || req.user.email,
+    user: req.user.name || req.user.email,
     text: req.body.text,
-    createdAt: new Date(),
+    date: createdAt.toLocaleString(),
+    createdAt,
   };
 
   const result = await db.collection("comments").insertOne(comment);
@@ -183,12 +187,14 @@ app.patch("/comments/:id", verifyToken, async (req, res) => {
     return res.status(400).json({ message: "Invalid comment id." });
   }
 
+  const updatedAt = new Date();
   const result = await db.collection("comments").updateOne(
     { _id: objectId, userEmail: req.user.email },
-    { $set: { text: req.body.text, updatedAt: new Date() } }
+    { $set: { text: req.body.text, updatedAt } }
   );
 
-  res.json({ message: "Comment updated successfully.", modifiedCount: result.modifiedCount });
+  const updatedComment = await db.collection("comments").findOne({ _id: objectId, userEmail: req.user.email });
+  res.json({ message: "Comment updated successfully.", modifiedCount: result.modifiedCount, comment: updatedComment });
 });
 
 app.delete("/comments/:id", verifyToken, async (req, res) => {
