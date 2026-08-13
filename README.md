@@ -27,4 +27,4 @@ Copy `.env.example` to `.env` and set:
 - `PORT`
 - `JWT_SECRET`
 - `MONGODB_URI`
-- `DB_NAME`
+- `DB_NAME`....
